@@ -1,0 +1,27 @@
+module_id	verdict	uniprot_id	library_symbol	uniprot_gene_names	organism	source
+ED_VP16_TAD	curated_domain_name	P06492	VP16-TAD	UL48	Human herpesvirus 1 (strain 17) (HHV-1) (Human herpes simplex virus 1)	Curated: 10.1126/science.236.4806.1237
+ED_P65_TAD	curated_domain_name	Q04206	p65-TAD	RELA NFKB3	Homo sapiens (Human)	Curated: 10.1038/nmeth.3312
+ED_RTA_TAD	curated_domain_name	P03212	Rta-TAD	gL BKRF2	Epstein-Barr virus (strain B95-8) (HHV-4) (Human herpesvirus 4)	Curated: 10.1038/nmeth.3312
+ED_MYOD_TAD	curated_domain_name	P15172	MyoD-TAD	MYOD1 BHLHC1 MYF3 MYOD	Homo sapiens (Human)	Curated: 10.1634/stemcells.2011-0107
+ED_MYC_TAD	curated_domain_name	P01106	MYC-TAD	MYC BHLHE39	Homo sapiens (Human)	Curated: 10.1016/j.scr.2017.08.006
+ED_SS18_SNH	curated_domain_name	Q62280	SS18-SNH	Ss18 Ssxt Syt	Mus musculus (Mouse)	Curated: 
+ED_SS18_N70	curated_domain_name	Q15532	SS18-N70	SS18 SSXT SYT	Homo sapiens (Human)	Curated: 10.1073/pnas.1802242115
+ED_KRAB	curated_domain_name	P21506	KRAB	ZNF10 KOX1	Homo sapiens (Human)	Curated: 10.1016/j.cell.2012.09.005
+ED_SALL1_SDS3	curated_domain_name	Q9NSC2	SALL1-SDS3	SALL1 SAL1 ZNF794	Homo sapiens (Human)	Curated: 10.1038/ng.543
+ED_MRG15_MRG	curated_domain_name	P60762	Mrg15-MRG	Morf4l1 Mrg15 Tex189	Mus musculus (Mouse)	Curated: 
+ED_TYCKO_2025_ADS_SS18L2_1	symbol_mismatch	P10070	SS18L2	GLI2 THP	Homo sapiens (Human)	Tycko_2025_ADs
+ED_TYCKO_2025_RDS_AC008770.3_1	symbol_mismatch	P10070	AC008770.3	GLI2 THP	Homo sapiens (Human)	Tycko_2025_RDs
+ED_TYCKO_2025_RDS_C11ORF95_1	symbol_mismatch	P10070	C11orf95	GLI2 THP	Homo sapiens (Human)	Tycko_2025_RDs
+ED_TYCKO_2025_RDS_C11ORF95_2	symbol_mismatch	P10070	C11orf95	GLI2 THP	Homo sapiens (Human)	Tycko_2025_RDs
+ED_TYCKO_2025_RDS_HSPA1A_1	symbol_mismatch	P10070	HSPA1A	GLI2 THP	Homo sapiens (Human)	Tycko_2025_RDs
+ED_TYCKO_2025_RDS_POU6F1_1	accession_not_found	A0A1C7CYV8	POU6F1			Tycko_2025_RDs
+ED_TYCKO_2025_RDS_RFX7_1	accession_not_found	A0A669KBM4	RFX7			Tycko_2025_RDs
+ED_TYCKO_2025_RDS_ZNF286B_1	symbol_mismatch	P10070	ZNF286B	GLI2 THP	Homo sapiens (Human)	Tycko_2025_RDs
+ED_TYCKO_2025_RDS_ZNF469_1	accession_not_found	H3BS19	ZNF469			Tycko_2025_RDs
+ED_TYCKO_2025_RDS_ZNF469_2	accession_not_found	H3BS19	ZNF469			Tycko_2025_RDs
+ED_TYCKO_2025_RDS_ZNF469_3	accession_not_found	H3BS19	ZNF469			Tycko_2025_RDs
+ED_TYCKO_2025_RDS_ZNF469_4	accession_not_found	H3BS19	ZNF469			Tycko_2025_RDs
+ED_TYCKO_2025_RDS_ZNF525_1	accession_not_found	J3KR51	ZNF525			Tycko_2025_RDs
+ED_TYCKO_2025_RDS_ZNF654_1	accession_not_found	A0A1B0GWA0	ZNF654			Tycko_2025_RDs
+CR_LSD1_AOD	curated_domain_name	O60341	KDM1A / LSD1	KDM1A AOF2 BHC110 KDM1 KIAA0601 LSD1	Homo sapiens (Human)	Curated: 10.1038/nmeth.3209
+CR_EZH2_SET	curated_domain_name	Q15910	EZH2-SET	EZH2 KMT6	Homo sapiens (Human)	Curated: 10.1016/j.molcel.2004.01.004
