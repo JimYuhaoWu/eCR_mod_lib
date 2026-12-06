@@ -152,6 +152,31 @@ which folds full-length sequences).
 - `dbd_no_identifier` (404 DBDs, per library/qc_report.tsv): no UniProt or JASPAR hit — real data gaps in AnimalTFDB
 - `python` on Windows now resolves to Python 3.12.4 (PATH configured, App Execution Aliases disabled)
 - `library/build_manifest.json` conflict: always prefer server version (authoritative rebuild)
+- **Wrong accessions in a source table reach the library unchecked.** `col_uniprot`
+  is copied through verbatim, so a wrong UniProt ID in a supplement becomes a wrong
+  `uniprot_id` and any join on it lands on the wrong protein. Tycko 2025
+  Supplementary Table 3 gives **P10070 (GLI2)** for six domains across five
+  unrelated genes (SS18L2, C11orf95 ×2, HSPA1A, ZNF286B, AC008770.3). None of the
+  six sequences occurs in GLI2; four map exactly into the protein their own symbol
+  names, and the SS18L2 domain is Q9UHA2 1–77 + a trailing `SGS`.
+  `_UNIPROT_CORRECTIONS` in `02_seed_ed.py` overrides them — **but the committed
+  TSV still carries P10070 on those six records until the next server rebuild**,
+  because the correction is applied at seed time. `scripts/qc_uniprot_accessions.py`
+  audits every `uniprot_id` against UniProt's gene names and synonyms, and is what
+  found it:
+
+  ```bash
+  python scripts/qc_uniprot_accessions.py   # → library/qc_uniprot_accessions.tsv
+  ```
+
+  It needs the network (the test that separates a real error from a naming variant
+  is membership in UniProt's *synonym* list — SOX21 is a listed synonym of mouse
+  Sox10, MAF1 of Mafb, HMX3 of PELP1), which is why it is not part of the offline
+  `05_validate.py`. Current report: the 6 above, plus **8 records whose accession
+  UniProt no longer returns** (`H3BS19` ZNF469 ×4, `A0A1C7CYV8` POU6F1,
+  `A0A669KBM4` RFX7, `J3KR51` ZNF525, `A0A1B0GWA0` ZNF654 — dead identifiers, not
+  yet remapped), and 12 `curated_domain_name` rows that are correct by design
+  (`ED_KRAB` → ZNF10, `CR_EZH2_SET` → EZH2) and are not failures.
 
 ## Key people
 

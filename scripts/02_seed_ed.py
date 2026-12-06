@@ -53,6 +53,28 @@ _EFFECT_MAP = {
     "dual": "context-dependent",
 }
 
+# Accessions a source table states incorrectly. `col_uniprot` is otherwise
+# copied through verbatim, so a wrong value in the supplement becomes a wrong
+# value in the library and any join on `uniprot_id` lands on the wrong protein.
+#
+# Tycko 2025 Supplementary Table 3 gives P10070 (GLI2) as the UniProt ID for six
+# domains across five unrelated genes. None of the six domain sequences occurs
+# anywhere in GLI2; four of them map exactly into the protein their own HGNC
+# symbol names, and the SS18L2 domain is Q9UHA2 1-77 followed by a trailing SGS.
+# So the symbol is right in all six rows and the accession is the broken field.
+# Checked against UniProt release 2026_04; the sequence test, not the symbol, is
+# what settles each one.
+#
+#   key: (accession as published, HGNC symbol) -> correct accession, or None
+#        where no UniProt entry exists for that symbol
+_UNIPROT_CORRECTIONS = {
+    ("P10070", "SS18L2"): "Q9UHA2",      # domain = Q9UHA2 1-77 + SGS
+    ("P10070", "C11orf95"): "C9JLR9",    # symbol now ZFTA; domains at 262-341, 452-531
+    ("P10070", "HSPA1A"): "P0DMV8",      # domain at 551-630
+    ("P10070", "ZNF286B"): "P0CG31",     # domain at 192-271
+    ("P10070", "AC008770.3"): None,      # clone-based symbol, no UniProt entry
+}
+
 
 # ── UniProt sequence fetch (shared with 01_fetch_dbd.py) ─────────────────────
 
@@ -757,6 +779,14 @@ def process_screen_data(log) -> list[dict]:
                 if v and v.lower() not in ("nan", ""):
                     uniprot_from_col = v
 
+            # Override accessions the source table states incorrectly
+            uniprot_corrected_from = None
+            if uniprot_from_col and col_gene and col_gene in df.columns:
+                key = (uniprot_from_col, str(row.get(col_gene, "")).strip())
+                if key in _UNIPROT_CORRECTIONS:
+                    uniprot_corrected_from = uniprot_from_col
+                    uniprot_from_col = _UNIPROT_CORRECTIONS[key]
+
             module_id = f"ED_{screen_name.upper()}_{name.upper().replace(' ','_')[:40]}"
             record = {
                 "module_id": module_id,
@@ -783,7 +813,12 @@ def process_screen_data(log) -> list[dict]:
                 "source_date": now[:10],
                 "chromatin_state_effect": _EFFECT_MAP.get(subtype, ""),
                 "readout": info.get("readout"),
-                "notes": f"From {screen_name}; {info['doi']}",
+                "notes": (
+                    f"From {screen_name}; {info['doi']}"
+                    + (f"; uniprot_id corrected from {uniprot_corrected_from} "
+                       f"as published (domain sequence does not occur in that "
+                       f"protein)" if uniprot_corrected_from else "")
+                ),
                 "date_added": now,
                 "date_modified": now,
             }
